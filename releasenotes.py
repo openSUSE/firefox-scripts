@@ -105,7 +105,10 @@ def print_security_advisory(mfsa_data, mfsa_yaml, bsc):
     mfsa = mfsa_data[3:mfsa_data.find('.')].replace('mfsa', 'MFSA ')
 
     print("- Mozilla {0}".format(mfsa_yaml['fixed_in'][0]))
-    print("  {0} (bsc#{1})".format(mfsa, bsc))
+    if bsc != "":
+        print("  {0} (bsc#{1})".format(mfsa, bsc))
+    else:
+        print("  {0}".format(mfsa))
     for a in mfsa_yaml['advisories']:
         cve = a
         bmos = []
